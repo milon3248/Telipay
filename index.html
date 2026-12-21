@@ -108,5 +108,63 @@ footer{text-align:center;color:#8994a8;font-size:12px;padding:25px}
   color:#087e70;
 }
 </style>
+<section id="customers" style="padding:20px;background:#f3f6fb;border-radius:15px">
+<h2> TELIPAY Customer Management </h2>
+
+<input id="cname" placeholder="গ্রাহকের নাম" style="width:100%;padding:12px;margin:6px 0">
+<input id="cphone" placeholder="মোবাইল নম্বর" style="width:100%;padding:12px;margin:6px 0">
+<input id="caddress" placeholder="ঠিকানা" style="width:100%;padding:12px;margin:6px 0">
+<input id="cmodel" placeholder="ফোনের মডেল" style="width:100%;padding:12px;margin:6px 0">
+<input id="cprice" type="number" placeholder="ফোনের দাম (EGP)" style="width:100%;padding:12px;margin:6px 0">
+<input id="cdeposit" type="number" placeholder="অগ্রিম টাকা (EGP)" style="width:100%;padding:12px;margin:6px 0">
+<input id="cmonthly" type="number" placeholder="মাসিক কিস্তি (EGP)" style="width:100%;padding:12px;margin:6px 0">
+<input id="cmonths" type="number" placeholder="কিস্তির মেয়াদ (মাস)" style="width:100%;padding:12px;margin:6px 0">
+
+<button onclick="addCustomer()" style="width:100%;padding:14px;background:#087e70;color:white;border:0;border-radius:10px">
+নতুন গ্রাহক সংরক্ষণ
+</button>
+
+<div id="customerList"></div>
+</section>
+
+<script>
+function addCustomer(){
+ let name=document.getElementById("cname").value.trim();
+ let phone=document.getElementById("cphone").value.trim();
+ let address=document.getElementById("caddress").value.trim();
+ let model=document.getElementById("cmodel").value.trim();
+ let price=Number(document.getElementById("cprice").value);
+ let deposit=Number(document.getElementById("cdeposit").value);
+ let monthly=Number(document.getElementById("cmonthly").value);
+ let months=Number(document.getElementById("cmonths").value);
+
+ if(!name||!phone||!model||price<=0||deposit<0||monthly<=0||months<=0||deposit>price){
+ alert("সব তথ্য সঠিকভাবে পূরণ করুন");
+ return;
+ }
+
+ let customers=JSON.parse(localStorage.getItem("telipay_customers")||"[]");
+ customers.push({name,phone,address,model,price,deposit,monthly,months});
+ localStorage.setItem("telipay_customers",JSON.stringify(customers));
+
+ alert("গ্রাহক সংরক্ষণ হয়েছে");
+ renderCustomers();
+}
+
+function renderCustomers(){
+ let customers=JSON.parse(localStorage.getItem("telipay_customers")||"[]");
+ document.getElementById("customerList").innerHTML=
+ "<h3>গ্রাহকের তালিকা</h3>"+
+ customers.map(c=>`<div style="background:white;padding:12px;margin:10px 0;border-radius:10px">
+ <b>${c.name.replace(/[&<>"']/g,"")}</b><br>
+ ফোন: ${c.phone.replace(/[&<>"']/g,"")}<br>
+ মডেল: ${c.model.replace(/[&<>"']/g,"")}<br>
+ দাম: ${c.price} EGP<br>
+ অগ্রিম: ${c.deposit} EGP<br>
+ মাসিক কিস্তি: ${c.monthly} EGP
+ </div>`).join("");
+}
+renderCustomers();
+</script>
 </body>
 </html>
