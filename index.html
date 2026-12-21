@@ -50,5 +50,63 @@ footer{text-align:center;color:#8994a8;font-size:12px;padding:25px}
 <div class="activity">কোনো লেনদেন এখনো নেই।</div>
 </main>
 <footer>TELIPAY © 2026<br>SMART BUSINESS SOLUTION</footer>
+<section id="adminDashboard">
+  <h2> TELIPAY Admin Dashboard</h2>
+
+  <div class="dashboard">
+    <div class="dash-card">
+      <h3>মোট কাস্টমার</h3>
+      <p id="totalCustomers">0</p>
+    </div>
+
+    <div class="dash-card">
+      <h3>মোট বিক্রি</h3>
+      <p id="totalSales">0 EGP</p>
+    </div>
+
+    <div class="dash-card">
+      <h3>আদায়কৃত টাকা</h3>
+      <p id="totalPaid">0 EGP</p>
+    </div>
+
+    <div class="dash-card">
+      <h3>বকেয়া টাকা</h3>
+      <p id="totalDue">0 EGP</p>
+    </div>
+  </div>
+</section>
+
+<style>
+#adminDashboard {
+  padding:20px;
+  background:#f3f6fb;
+  border-radius:15px;
+}
+#adminDashboard h2 {
+  color:#12345a;
+  text-align:center;
+}
+.dashboard {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.dash-card {
+  background:white;
+  padding:18px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 3px 10px #0001;
+}
+.dash-card h3 {
+  font-size:14px;
+  color:#555;
+}
+.dash-card p {
+  font-size:22px;
+  font-weight:bold;
+  color:#087e70;
+}
+</style>
 </body>
 </html>
