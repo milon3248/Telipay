@@ -4,152 +4,242 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TELIPAY</title>
+<title>TELIPAY - Smart Installment System</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f1f4f9;font-family:Arial,sans-serif;color:#17233b}
-header{background:linear-gradient(135deg,#101d38,#244a78);color:white;padding:22px;border-radius:0 0 22px 22px}
-.logo{font-size:30px;font-weight:bold;color:#e8bd58}
-header p{font-size:12px;color:#ccd5e5}
-main{padding:16px;max-width:750px;margin:auto}
-.welcome{font-size:20px;font-weight:bold;margin:15px 0}
-.balance{background:linear-gradient(135deg,#102344,#244a78);color:white;padding:22px;border-radius:17px;margin-bottom:18px}
-.balance h1{font-size:28px;margin:10px 0}
+body{margin:0;background:#f3f5f8;color:#172033;font-family:Arial,sans-serif}
+header{background:#101827;color:white;padding:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{background:#d7f45b;color:#101827;padding:12px;border-radius:13px;font-size:22px;font-weight:bold}
+.brand h2{margin:0;font-size:23px}
+.brand small{color:#aab5c5}
+.container{max-width:850px;margin:auto;padding:16px}
+.welcome{background:#101827;color:white;border-radius:20px;padding:22px;margin:12px 0}
+.welcome small{color:#bdc8d8}
+.welcome h1{margin:10px 0;color:#d7f45b;font-size:30px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:white;padding:16px 12px;border-radius:14px;box-shadow:0 3px 12px #14213a0d}
-.card h3{font-size:14px;margin:9px 0}
-.card p{font-size:21px;font-weight:bold;color:#087e70;margin:5px 0}
-.symbol{font-size:25px}
-.section{display:none;background:white;padding:17px;border-radius:15px;margin-top:18px;box-shadow:0 3px 12px #0001}
-.section.active{display:block}
-h2{font-size:19px;color:#12345a}
-input,select{width:100%;padding:13px;margin:6px 0 12px;border:1px solid #d8deea;border-radius:9px;font-size:15px;background:white}
-button{padding:13px;border:0;border-radius:9px;background:#087e70;color:white;font-size:15px;font-weight:bold;cursor:pointer}
-.btn{width:100%;margin:5px 0}
-.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
-.nav button{font-size:12px;padding:12px 5px;background:#244a78}
-.item{background:#f5f7fb;padding:13px;border-radius:10px;margin:9px 0}
-.item button{margin-top:8px}
-.small{font-size:13px;color:#718096}
-footer{text-align:center;color:#8994a8;font-size:12px;padding:25px}
+.card{background:white;padding:17px;border-radius:16px;margin-bottom:12px;box-shadow:0 3px 15px #1720330c}
+.stat{font-size:25px;font-weight:bold;margin:10px 0}
+.stat-icon{font-size:23px}
+.green{color:#25834a}
+.red{color:#d33b45}
+.yellow{color:#b77912}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}
+nav button{background:white;color:#26334a;border:1px solid #e5e9ef;padding:13px 5px;border-radius:12px;font-size:13px}
+button{cursor:pointer;font-weight:bold}
+nav button.active{background:#101827;color:#d7f45b}
+h3{margin-top:5px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #dce1e9;border-radius:10px;margin:7px 0 14px;font-size:15px;background:white}
+label{font-size:13px;font-weight:bold;color:#344054}
+.primary{background:#101827;color:#d7f45b;border:0;padding:14px;border-radius:11px;width:100%;font-size:15px}
+.secondary{background:#e9edf2;color:#172033;border:0;padding:10px;border-radius:9px}
+.danger{background:#fff0f0;color:#c53030;border:0;padding:10px;border-radius:9px}
+.item{background:#f8fafc;border:1px solid #e8edf3;border-radius:12px;padding:14px;margin:10px 0;line-height:1.9}
+.badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;background:#e9edf2}
+.ok{background:#e2f6e9;color:#16743b}
+.warn{background:#fff1d5;color:#9a6100}
+.lock{background:#ffe5e5;color:#ba2525}
+.page{display:none}
+.page.active{display:block}
+.muted{color:#778397;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.actions button{flex:1}
+footer{text-align:center;color:#8993a2;padding:25px;font-size:12px}
+hr{border:0;border-top:1px solid #e8edf3;margin:14px 0}
+@media(min-width:650px){nav{grid-template-columns:repeat(6,1fr)}}
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">TELIPAY</div>
-<p>SMART INSTALLMENT MANAGEMENT</p>
+ <div class="brand">
+  <div class="logo">T</div>
+  <div>
+   <h2>TELIPAY</h2>
+   <small>SMART INSTALLMENT SYSTEM</small>
+  </div>
+ </div>
 </header>
 
-<main>
-<div class="welcome">স্বাগতম, Admin 👋</div>
+<div class="container">
 
-<div class="balance">
-<small>মোট বিক্রয়</small>
-<h1 id="salesTotal">EGP 0.00</h1>
-<small>আপনার ব্যবসার হিসাব এক জায়গায়</small>
+<nav>
+ <button class="active" onclick="showSection('home',this)">🏠 Home</button>
+ <button onclick="showSection('customers',this)">👥 Customers</button>
+ <button onclick="showSection('payments',this)">💰 Payments</button>
+ <button onclick="showSection('dues',this)">⚠️ Due</button>
+ <button onclick="showSection('devices',this)">📱 Phone Lock</button>
+ <button onclick="showSection('reports',this)">📊 Reports</button>
+</nav>
+
+<section id="home" class="page active">
+ <div class="welcome">
+  <small>WELCOME TO TELIPAY</small>
+  <h1>Smart Business.</h1>
+  <p>আপনার কিস্তির ব্যবসা এখন আরও সহজ।</p>
+  <small>ADMIN DASHBOARD</small>
+ </div>
+ <div class="grid">
+  <div class="card"><span class="stat-icon">👥</span><div class="muted">মোট গ্রাহক</div><div class="stat" id="totalCustomers">0</div></div>
+  <div class="card"><span class="stat-icon">📱</span><div class="muted">মোট ফোন</div><div class="stat" id="totalDevices">0</div></div>
+  <div class="card"><span class="stat-icon">💰</span><div class="muted">মোট জমা (EGP)</div><div class="stat green" id="totalPaid">0</div></div>
+  <div class="card"><span class="stat-icon">⚠️</span><div class="muted">মোট বকেয়া (EGP)</div><div class="stat red" id="totalDue">0</div></div>
+ </div>
+ <div class="card">
+  <h3>Quick Actions</h3>
+  <div class="actions">
+   <button class="primary" onclick="showSection('customers')">+ নতুন গ্রাহক</button>
+   <button class="secondary" onclick="showSection('payments')">টাকা জমা</button>
+  </div>
+ </div>
+ <div class="card">
+  <h3>Business Overview</h3>
+  <p class="muted">আপনার গ্রাহক ও কিস্তির হিসাব এক জায়গায়।</p>
+  <div id="homeSummary"></div>
+ </div>
+</section>
+
+<section id="customers" class="page">
+ <div class="card">
+  <h3>➕ নতুন গ্রাহক যোগ করুন</h3>
+  <label>গ্রাহকের নাম</label><input id="cname" placeholder="নাম লিখুন">
+  <label>ফোন নম্বর</label><input id="cphone" placeholder="01XXXXXXXXX">
+  <label>ঠিকানা</label><input id="caddress" placeholder="ঠিকানা">
+  <label>ফোনের মডেল</label><input id="cmodel" placeholder="Samsung / iPhone">
+  <label>ফোনের মোট দাম (EGP)</label><input id="cprice" type="number" placeholder="0">
+  <label>অগ্রিম জমা (EGP)</label><input id="cdeposit" type="number" placeholder="0">
+  <label>মাসিক কিস্তি (EGP)</label><input id="cmonthly" type="number" placeholder="0">
+  <label>কিস্তির মেয়াদ (মাস)</label><input id="cmonths" type="number" placeholder="12">
+  <button class="primary" onclick="addCustomer()">গ্রাহক সংরক্ষণ করুন</button>
+ </div>
+ <div class="card">
+  <h3>👥 Customer List</h3>
+  <input id="customerSearch" placeholder="নাম বা ফোন দিয়ে খুঁজুন" oninput="renderCustomers()">
+  <div id="customerList"></div>
+ </div>
+</section>
+
+<section id="payments" class="page">
+ <div class="card">
+  <h3>💰 কিস্তি জমা</h3>
+  <label>গ্রাহক নির্বাচন</label><select id="pCustomer"></select>
+  <label>জমার পরিমাণ (EGP)</label><input id="pamount" type="number" placeholder="0">
+  <label>নোট / রসিদ</label><input id="pnote" placeholder="ঐচ্ছিক">
+  <button class="primary" onclick="addPayment()">পেমেন্ট সংরক্ষণ করুন</button>
+ </div>
+ <div class="card">
+  <h3>Transaction History</h3>
+  <div id="paymentList"></div>
+ </div>
+</section>
+
+<section id="dues" class="page">
+ <div class="card">
+  <h3>⚠️ বকেয়া গ্রাহক</h3>
+  <div id="dueList"></div>
+ </div>
+</section>
+
+<section id="devices" class="page">
+ <div class="card">
+  <h3>📱 Phone Lock Management</h3>
+  <p class="muted">গ্রাহকের সম্মতিভিত্তিক ডিভাইস ব্যবস্থাপনা</p>
+  <div class="grid">
+   <div><div class="muted">মোট ডিভাইস</div><div class="stat" id="deviceCount">0</div></div>
+   <div><div class="muted">Lock Pending</div><div class="stat red" id="lockCount">0</div></div>
+  </div>
+  <hr>
+  <div id="deviceList"></div>
+ </div>
+ <div class="card">
+  <h3>নিরাপত্তা নীতি</h3>
+  <p class="muted">এই ওয়েব অ্যাপ শুধু সম্মতি, বকেয়া ও ডিভাইসের স্ট্যাটাস সংরক্ষণ করবে। বাস্তব লক/আনলক আলাদা অনুমোদিত Android Device Management অ্যাপের মাধ্যমে করতে হবে। জরুরি কল ও নিরাপত্তা সুবিধা অক্ষত থাকবে।</p>
+ </div>
+</section>
+
+<section id="reports" class="page">
+ <div class="card">
+  <h3>📊 Business Reports</h3>
+  <div id="reportContent"></div>
+ </div>
+</section>
+
+<section id="details" class="page">
+ <div class="card">
+  <h3>Customer Details</h3>
+  <div id="customerDetails"></div>
+  <button class="secondary" onclick="showSection('customers')">← ফিরে যান</button>
+ </div>
+</section>
+
+<footer>TELIPAY © 2026 · SMART INSTALLMENT SYSTEM</footer>
 </div>
 
-<div class="grid">
-<div class="card"><div class="symbol">👥</div><h3>মোট গ্রাহক</h3><p id="customerTotal">0</p></div>
-<div class="card"><div class="symbol">💰</div><h3>আদায়</h3><p id="paidTotal">0</p></div>
-<div class="card"><div class="symbol">⚠️</div><h3>বকেয়া</h3><p id="dueTotal">0</p></div>
-<div class="card"><div class="symbol">📱</div><h3>মোবাইল বিক্রয়</h3><p id="phoneTotal">0</p></div>
-</div>
+function getCustomers(){
+ try{return JSON.parse(localStorage.getItem("telipay_customers")||"[]")}
+ catch(e){return []}
+}
 
-<div class="nav">
-<button onclick="showSection('home')">🏠 হোম</button>
-<button onclick="showSection('customers')">👥 গ্রাহক</button>
-<button onclick="showSection('payments')">💳 কিস্তি</button>
-<button onclick="showSection('dues')">⚠️ বকেয়া</button>
-<button onclick="showSection('reports')">📊 রিপোর্ট</button>
-<button onclick="showSection('details')">📋 বিস্তারিত</button>
-</div>
-
-<section id="home" class="section active">
-<h2>সাম্প্রতিক কার্যক্রম</h2>
-<div id="recentActivity" class="small">এখনো কোনো পেমেন্ট নেই।</div>
-</section>
-
-<section id="customers" class="section">
-<h2>নতুন গ্রাহক যুক্ত করুন</h2>
-<input id="cname" placeholder="গ্রাহকের নাম">
-<input id="cphone" placeholder="মোবাইল নম্বর">
-<input id="caddress" placeholder="ঠিকানা">
-<input id="cmodel" placeholder="ফোনের মডেল">
-<input id="cprice" type="number" min="1" placeholder="ফোনের মোট দাম (EGP)">
-<input id="cdeposit" type="number" min="0" placeholder="অগ্রিম টাকা (EGP)">
-<input id="cmonthly" type="number" min="1" placeholder="মাসিক কিস্তি (EGP)">
-<input id="cmonths" type="number" min="1" placeholder="কিস্তির মেয়াদ (মাস)">
-<button class="btn" onclick="addCustomer()">গ্রাহক সংরক্ষণ করুন</button>
-<h2>গ্রাহকের তালিকা</h2>
-<input id="customerSearch" placeholder="নাম বা ফোন দিয়ে খুঁজুন" oninput="renderCustomers()">
-<div id="customerList"></div>
-</section>
-
-<section id="payments" class="section">
-<h2>কিস্তি জমা</h2>
-<select id="paymentCustomer">
-<option value="">গ্রাহক নির্বাচন করুন</option>
-</select>
-<input id="paymentAmount" type="number" min="1" placeholder="জমার পরিমাণ (EGP)">
-<input id="paymentDate" type="date">
-<button class="btn" onclick="addPayment()">পেমেন্ট সংরক্ষণ করুন</button>
-<h2>পেমেন্ট হিস্ট্রি</h2>
-<div id="paymentHistory"></div>
-</section>
-
-<section id="dues" class="section">
-<h2>বকেয়া গ্রাহক তালিকা</h2>
-<div id="dueList"></div>
-</section>
-
-<section id="reports" class="section">
-<h2>ব্যবসার রিপোর্ট</h2>
-<div id="reportContent"></div>
-</section>
-
-<section id="details" class="section">
-<h2>গ্রাহকের বিস্তারিত</h2>
-<div id="customerDetails">বিস্তারিত দেখতে গ্রাহক তালিকা থেকে নির্বাচন করুন।</div>
-</section>
-</main>
-<footer>TELIPAY © 2026<br>SMART BUSINESS SOLUTION</footer>
-
-<script>
-const getCustomers=()=>JSON.parse(localStorage.getItem("telipay_customers")||"[]");
-const getPayments=()=>JSON.parse(localStorage.getItem("telipay_payments")||"[]");
+function getPayments(){
+ try{return JSON.parse(localStorage.getItem("telipay_payments")||"[]")}
+ catch(e){return []}
+}
 
 function safe(v){
- return String(v??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]));
+ return String(v??"").replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
 }
 
 function paid(c){
- return Number(c.deposit??c.advance??0)+
- getPayments().filter(p=>String(p.customerId)===String(c.id))
- .reduce((s,p)=>s+Number(p.amount||0),0);
+ return getPayments().filter(p=>
+  String(p.customerId??p.customer_id??p.cid)===String(c.id)
+ ).reduce((s,p)=>s+Number(p.amount||0),0);
 }
 
 function due(c){
- return Math.max(0,Number(c.price||0)-paid(c));
+ return Math.max(0,Number(c.price||0)-Number(c.deposit??c.advance??0)-paid(c));
 }
 
-function showSection(id){
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- if(id==="customers")renderCustomers();
- if(id==="payments")renderPayments();
- if(id==="dues")renderDues();
- if(id==="reports")renderReports();
+function dateForMonth(start,offset){
+ let d=new Date(start);
+ let day=d.getDate();
+ let first=new Date(d.getFullYear(),d.getMonth()+offset,1);
+ let last=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+ return new Date(first.getFullYear(),first.getMonth(),Math.min(day,last));
 }
 
-function migrateCustomers(){
- let customers=getCustomers();
- let changed=false;
- customers.forEach(c=>{
-  if(!c.id){c.id=Date.now()+Math.floor(Math.random()*100000);changed=true;}
-  if(c.address===undefined)c.address="";
- });
- if(changed)localStorage.setItem("telipay_customers",JSON.stringify(customers));
+function dateText(d){
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+function formatDate(value){
+ if(!value)return "তারিখ নেই";
+ let d=new Date(value+"T00:00:00");
+ if(isNaN(d))return "তারিখ নেই";
+ return d.toLocaleDateString("bn-BD",{year:"numeric",month:"long",day:"numeric"});
+}
+
+function nextInstallment(c){
+ let start=new Date(c.created||Date.now());
+ let monthly=Number(c.monthly??c.installment??0);
+ if(!monthly)return null;
+
+ let count=Math.floor((paid(c)+0.001)/monthly);
+ if(count>=Number(c.months||0)||due(c)<=0)return null;
+
+ return dateText(dateForMonth(start,count+1));
+}
+
+function showSection(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ let page=document.getElementById(id);
+ if(page)page.classList.add("active");
+
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+
+ refreshApp();
 }
 
 function addCustomer(){
@@ -162,16 +252,25 @@ function addCustomer(){
  let monthly=Number(document.getElementById("cmonthly").value);
  let months=Number(document.getElementById("cmonths").value);
 
- if(!name||!phone||!model||price<=0||deposit<0||deposit>price||monthly<=0||months<=0){
+ if(!name||!phone||!model||price<=0||deposit<0||deposit>=price||monthly<=0||months<=0){
   alert("সব তথ্য সঠিকভাবে পূরণ করুন");
   return;
  }
 
+ let consent=confirm("গ্রাহককে ফোন ব্যবস্থাপনার নিয়ম বুঝিয়ে কি তাঁর স্পষ্ট সম্মতি নেওয়া হয়েছে? সম্মতি না থাকলে Cancel চাপুন।");
+
+ let today=new Date();
  let customers=getCustomers();
+
  customers.push({
-  id:Date.now(),name,phone,address,model,price,
-  deposit,monthly,months,created:new Date().toISOString()
+  id:Date.now(),
+  name,phone,address,model,price,deposit,monthly,months,
+  created:today.toISOString(),
+  installmentDay:today.getDate(),
+  deviceConsent:consent,
+  consentAt:consent?today.toISOString():null
  });
+
  localStorage.setItem("telipay_customers",JSON.stringify(customers));
 
  ["cname","cphone","caddress","cmodel","cprice","cdeposit","cmonthly","cmonths"]
@@ -184,38 +283,38 @@ function addCustomer(){
 
 function renderCustomers(){
  let customers=getCustomers();
- let search=document.getElementById("customerSearch").value.toLowerCase();
+ let search=(document.getElementById("customerSearch")?.value||"").toLowerCase();
+
  let filtered=customers.filter(c=>
   String(c.name||"").toLowerCase().includes(search)||
   String(c.phone||"").toLowerCase().includes(search)
  );
+
  document.getElementById("customerList").innerHTML=filtered.length?
  filtered.map(c=>`
  <div class="item">
  <b>${safe(c.name)}</b><br>
- <span class="small">${safe(c.phone)}</span><br>
- মডেল: ${safe(c.model)}<br>
- বকেয়া: <b>${due(c).toFixed(2)} EGP</b><br>
- <button onclick="viewCustomer('${c.id}')">বিস্তারিত দেখুন</button>
+ <span class="muted">${safe(c.phone)} · ${safe(c.model)}</span><br>
+ বকেয়া: <b class="red">${due(c).toFixed(2)} EGP</b>
+ <div class="actions">
+ <button class="secondary" onclick="viewCustomer('${c.id}')">বিস্তারিত দেখুন</button>
+ </div>
  </div>`).join(""):"কোনো গ্রাহক পাওয়া যায়নি।";
+
+ let select=document.getElementById("pCustomer");
+ let old=select.value;
+ select.innerHTML='<option value="">গ্রাহক নির্বাচন করুন</option>'+
+ customers.map(c=>`<option value="${c.id}">${safe(c.name)} - ${safe(c.phone)}</option>`).join("");
+ if(customers.some(c=>String(c.id)===old))select.value=old;
 }
 
 function viewCustomer(id){
  let c=getCustomers().find(x=>String(x.id)===String(id));
  if(!c)return;
 
- let nextDate=c.nextDueDate || "তারিখ পাওয়া যায়নি";
- let status="পরবর্তী কিস্তি";
+ let next=nextInstallment(c);
+ let overdue=next&&new Date(next+"T00:00:00")<=new Date(new Date().setHours(0,0,0,0))&&due(c)>0;
 
- if(c.nextDueDate){
-  let today=new Date();
-  today.setHours(0,0,0,0);
-  let dueDate=new Date(c.nextDueDate+"T00:00:00");
-
-  if(dueDate<today && due(c)>0){
-   status="কিস্তি বকেয়া";
-  }
- }
  document.getElementById("customerDetails").innerHTML=`
  <div class="item">
  <h3>${safe(c.name)}</h3>
@@ -228,138 +327,136 @@ function viewCustomer(id){
  মেয়াদ: ${Number(c.months||0)} মাস<br>
  মোট জমা: ${paid(c).toFixed(2)} EGP<br>
  <b>বর্তমান বকেয়া: ${due(c).toFixed(2)} EGP</b><br>
- <b>${status}: ${nextDate}</b>
+ পরবর্তী কিস্তি: <b>${next?formatDate(next):"কিস্তি সম্পন্ন"}</b><br>
+ অবস্থা: <span class="badge ${overdue?"lock":"ok"}">${overdue?"OVERDUE":"ACTIVE"}</span><br>
+ ডিভাইস সম্মতি: ${c.deviceConsent?"সম্মতি রেকর্ড আছে":"সম্মতি নেই"}
  </div>`;
  showSection("details");
 }
 
-}
-function renderPayments(){
+function addPayment(){
+ let id=document.getElementById("pCustomer").value;
+ let amount=Number(document.getElementById("pamount").value);
+ let note=document.getElementById("pnote").value.trim();
+
  let customers=getCustomers();
- document.getElementById("paymentCustomer").innerHTML=
- '<option value="">গ্রাহক নির্বাচন করুন</option>'+
- customers.map(c=>`<option value="${safe(c.id)}">${safe(c.name)} - ${safe(c.phone)}</option>`).join("");
+ let c=customers.find(x=>String(x.id)===String(id));
+
+ if(!c||amount<=0){
+  alert("গ্রাহক নির্বাচন ও সঠিক টাকার পরিমাণ দিন");
+  return;
+ }
+
+ if(amount>due(c)){
+  alert("জমার পরিমাণ বর্তমান বকেয়ার চেয়ে বেশি");
+  return;
+ }
+
+ let payments=getPayments();
+ payments.push({
+  id:Date.now(),
+  customerId:c.id,
+  amount,
+  note,
+  date:new Date().toISOString()
+ });
+
+ localStorage.setItem("telipay_payments",JSON.stringify(payments));
+ document.getElementById("pamount").value="";
+ document.getElementById("pnote").value="";
+ alert("পেমেন্ট সফলভাবে সংরক্ষণ হয়েছে");
+ refreshApp();
+}
+
+function renderPayments(){
  let payments=getPayments().slice().reverse();
- document.getElementById("paymentHistory").innerHTML=payments.length?
+ document.getElementById("paymentList").innerHTML=payments.length?
  payments.map(p=>{
- let c=customers.find(x=>String(x.id)===String(p.customerId));
- return `<div class="item">${safe(c?.name||"অজানা গ্রাহক")}<br>
- ${Number(p.amount).toFixed(2)} EGP<br>
- <span class="small">${safe(p.date)}</span></div>`;
+  let c=getCustomers().find(x=>String(x.id)===String(p.customerId??p.customer_id??p.cid));
+  return `<div class="item">
+  <b>${safe(c?.name||"অজানা গ্রাহক")}</b><br>
+  <span class="green">${Number(p.amount||0).toFixed(2)} EGP</span><br>
+  <span class="muted">${new Date(p.date||Date.now()).toLocaleString("bn-BD")}</span><br>
+  ${safe(p.note||"")}
+  </div>`;
  }).join(""):"এখনো কোনো পেমেন্ট নেই।";
 }
 
-function addPayment(){
- let id=document.getElementById("paymentCustomer").value;
- let amount=Number(document.getElementById("paymentAmount").value);
- let date=document.getElementById("paymentDate").value;
- let c=getCustomers().find(x=>String(x.id)===String(id));
-
- if(!c||amount<=0||!date){alert("গ্রাহক, টাকা ও তারিখ নির্বাচন করুন");return;}
- if(amount>due(c)){alert("জমার পরিমাণ বকেয়ার চেয়ে বেশি হতে পারবে না");return;}
-
- let payments=getPayments();
- payments.push({id:Date.now(),customerId:c.id,amount,date});
- localStorage.setItem("telipay_payments",JSON.stringify(payments));
-
- document.getElementById("paymentAmount").value="";
- alert("পেমেন্ট সফলভাবে জমা হয়েছে");
- refreshApp();
- renderPayments();
+function renderDues(){
+ let list=getCustomers().filter(c=>due(c)>0);
+ document.getElementById("dueList").innerHTML=list.length?
+ list.map(c=>{
+  let next=nextInstallment(c);
+  let overdue=next&&new Date(next+"T00:00:00")<=new Date(new Date().setHours(0,0,0,0));
+  return `<div class="item">
+  <b>${safe(c.name)}</b><br>
+  বকেয়া: <b class="red">${due(c).toFixed(2)} EGP</b><br>
+  পরবর্তী তারিখ: ${next?formatDate(next):"নেই"}<br>
+  <span class="badge ${overdue?"lock":"warn"}">${overdue?"OVERDUE":"UPCOMING"}</span>
+  </div>`;
+ }).join(""):"কোনো বকেয়া নেই।";
 }
 
-function renderDues(){
- let customers=getCustomers().filter(c=>due(c)>0);
- document.getElementById("dueList").innerHTML=customers.length?
- customers.map(c=>`<div class="item">
- <b>${safe(c.name)}</b><br>
- ফোন: ${safe(c.phone)}<br>
- বকেয়া: <b>${due(c).toFixed(2)} EGP</b>
- <button onclick="viewCustomer('${c.id}')">বিস্তারিত</button>
- </div>`).join(""):"কোনো বকেয়া নেই।";
+function renderDevices(){
+ let customers=getCustomers();
+ let overdue=customers.filter(c=>{
+  let n=nextInstallment(c);
+  return n&&due(c)>0&&new Date(n+"T00:00:00")<=new Date(new Date().setHours(0,0,0,0));
+ });
+
+ document.getElementById("deviceCount").textContent=customers.length;
+ document.getElementById("lockCount").textContent=overdue.length;
+
+ document.getElementById("deviceList").innerHTML=customers.length?
+ customers.map(c=>{
+  let n=nextInstallment(c);
+  let late=n&&due(c)>0&&new Date(n+"T00:00:00")<=new Date(new Date().setHours(0,0,0,0));
+  let status=due(c)<=0?"PAID":late&&c.deviceConsent?"LOCK PENDING":late?"REVIEW REQUIRED":"ACTIVE";
+  return `<div class="item">
+  <b>${safe(c.name)}</b><br>
+  ${safe(c.model)} · ${safe(c.phone)}<br>
+  <span class="badge ${late?"lock":"ok"}">${status}</span><br>
+  সম্মতি: ${c.deviceConsent?"রেকর্ড আছে":"নেই"}<br>
+  <span class="muted">এটি শুধু স্ট্যাটাস; বাস্তব লক/আনলক নয়।</span>
+  </div>`;
+ }).join(""):"কোনো ডিভাইস নেই।";
 }
 
 function renderReports(){
  let customers=getCustomers();
- let totalSales=customers.reduce((s,c)=>s+Number(c.price||0),0);
- let totalPaid=customers.reduce((s,c)=>s+paid(c),0);
- let totalDue=customers.reduce((s,c)=>s+due(c),0);
+ let total=customers.reduce((s,c)=>s+Number(c.price||0),0);
+ let collected=customers.reduce((s,c)=>s+Number(c.deposit??c.advance??0)+paid(c),0);
+ let balance=customers.reduce((s,c)=>s+due(c),0);
+
  document.getElementById("reportContent").innerHTML=`
- <div class="item">মোট বিক্রয়: ${totalSales.toFixed(2)} EGP</div>
- <div class="item">মোট আদায়: ${totalPaid.toFixed(2)} EGP</div>
- <div class="item">মোট বকেয়া: ${totalDue.toFixed(2)} EGP</div>
- <div class="item">মোট গ্রাহক: ${customers.length}</div>`;
+ <div class="item">মোট গ্রাহক: <b>${customers.length}</b></div>
+ <div class="item">মোট বিক্রয়: <b>${total.toFixed(2)} EGP</b></div>
+ <div class="item">মোট আদায়: <b class="green">${collected.toFixed(2)} EGP</b></div>
+ <div class="item">মোট বকেয়া: <b class="red">${balance.toFixed(2)} EGP</b></div>`;
 }
 
 function refreshApp(){
  let customers=getCustomers();
- let sales=customers.reduce((s,c)=>s+Number(c.price||0),0);
- let totalPaid=customers.reduce((s,c)=>s+paid(c),0);
+ let totalPaid=customers.reduce((s,c)=>s+Number(c.deposit??c.advance??0)+paid(c),0);
  let totalDue=customers.reduce((s,c)=>s+due(c),0);
 
- document.getElementById("salesTotal").textContent="EGP "+sales.toFixed(2);
- document.getElementById("customerTotal").textContent=customers.length;
- document.getElementById("paidTotal").textContent=totalPaid.toFixed(2);
- document.getElementById("dueTotal").textContent=totalDue.toFixed(2);
- document.getElementById("phoneTotal").textContent=customers.length;
+ document.getElementById("totalCustomers").textContent=customers.length;
+ document.getElementById("totalDevices").textContent=customers.length;
+ document.getElementById("totalPaid").textContent=totalPaid.toFixed(2);
+ document.getElementById("totalDue").textContent=totalDue.toFixed(2);
 
- let payments=getPayments().slice().reverse().slice(0,5);
- document.getElementById("recentActivity").innerHTML=payments.length?
- payments.map(p=>{
- let c=customers.find(x=>String(x.id)===String(p.customerId));
- return `<div class="item">${safe(c?.name||"গ্রাহক")} — ${Number(p.amount).toFixed(2)} EGP</div>`;
- }).join(""):"এখনো কোনো পেমেন্ট নেই।";
+ document.getElementById("homeSummary").innerHTML=
+ "মোট গ্রাহক: "+customers.length+"<br>মোট বকেয়া: "+totalDue.toFixed(2)+" EGP";
 
  renderCustomers();
+ renderPayments();
+ renderDues();
+ renderDevices();
+ renderReports();
 }
 
-migrateCustomers();
-document.getElementById("paymentDate").value=new Date().toISOString().slice(0,10);
 refreshApp();
-
-function addCustomer(){
- let name=document.getElementById("cname").value.trim();
- let phone=document.getElementById("cphone").value.trim();
- let address=document.getElementById("caddress").value.trim();
- let model=document.getElementById("cmodel").value.trim();
- let price=Number(document.getElementById("cprice").value);
- let deposit=Number(document.getElementById("cdeposit").value);
- let monthly=Number(document.getElementById("cmonthly").value);
- let months=Number(document.getElementById("cmonths").value);
-
- if(!name||!phone||!model||price<=0||deposit<0||deposit>price||monthly<=0||months<=0){
-  alert("সব তথ্য সঠিকভাবে পূরণ করুন");
-  return;
- }
-
- let today=new Date();
- let day=today.getDate();
- let nextMonth=new Date(today.getFullYear(),today.getMonth()+1,1);
- let lastDay=new Date(nextMonth.getFullYear(),nextMonth.getMonth()+1,0).getDate();
- let dueDate=new Date(nextMonth.getFullYear(),nextMonth.getMonth(),Math.min(day,lastDay));
- let dateText=dueDate.getFullYear()+"-"+String(dueDate.getMonth()+1).padStart(2,"0")+"-"+String(dueDate.getDate()).padStart(2,"0");
-
- let customers=getCustomers();
-
- customers.push({
-  id:Date.now(),
-  name,phone,address,model,price,
-  deposit,monthly,months,
-  created:today.toISOString(),
-  installmentDay:day,
-  nextDueDate:dateText
- });
-
- localStorage.setItem("telipay_customers",JSON.stringify(customers));
-
- ["cname","cphone","caddress","cmodel","cprice","cdeposit","cmonthly","cmonths"]
- .forEach(id=>document.getElementById(id).value="");
-
- alert("গ্রাহক সফলভাবে সংরক্ষণ হয়েছে");
- refreshApp();
- renderCustomers();
-}
-
 </script>
 </body>
 </html>
+
