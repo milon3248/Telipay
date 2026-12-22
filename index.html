@@ -434,7 +434,52 @@ function renderReports(){
  <div class="item">মোট আদায়: <b class="green">${collected.toFixed(2)} EGP</b></div>
  <div class="item">মোট বকেয়া: <b class="red">${balance.toFixed(2)} EGP</b></div>`;
 }
+function printReceipt(paymentId){
+ let p=getPayments().find(x=>String(x.id)===String(paymentId));
+ if(!p){alert("Payment পাওয়া যায়নি");return;}
 
+ let c=getCustomers().find(x=>String(x.id)===String(p.customerId??p.customer_id??p.cid));
+ if(!c){alert("Customer পাওয়া যায়নি");return;}
+
+ let w=window.open("","_blank");
+ if(!w){alert("Pop-up allow করুন");return;}
+
+ w.document.write(`
+ <html>
+ <head>
+ <title>TELIPAY Receipt</title>
+ <style>
+ body{font-family:Arial;padding:25px;color:#172033}
+ .receipt{max-width:400px;margin:auto;border:2px solid #101827;padding:20px;border-radius:12px}
+ h2{text-align:center;color:#101827}
+ .line{border-top:1px dashed #aaa;margin:15px 0}
+ p{line-height:1.8}
+ </style>
+ </head>
+ <body>
+ <div class="receipt">
+ <h2>TELIPAY</h2>
+ <center>PAYMENT RECEIPT</center>
+ <div class="line"></div>
+ <p>
+ Receipt ID: ${safe(p.id)}<br>
+ Customer: ${safe(c.name)}<br>
+ Phone: ${safe(c.phone)}<br>
+ Model: ${safe(c.model)}<br>
+ Amount Paid: <b>${Number(p.amount).toFixed(2)} EGP</b><br>
+ Date: ${new Date(p.date||Date.now()).toLocaleString("bn-BD")}<br>
+ Note: ${safe(p.note||"-")}<br>
+ Remaining Due: ${due(c).toFixed(2)} EGP
+ </p>
+ <div class="line"></div>
+ <center>Thank you for choosing TELIPAY</center>
+ </div>
+ <script>window.onload=function(){window.print();}<\/script>
+ </body>
+ </html>
+ `);
+ w.document.close();
+}
 function refreshApp(){
  let customers=getCustomers();
  let totalPaid=customers.reduce((s,c)=>s+Number(c.deposit??c.advance??0)+paid(c),0);
