@@ -203,6 +203,19 @@ function renderCustomers(){
 function viewCustomer(id){
  let c=getCustomers().find(x=>String(x.id)===String(id));
  if(!c)return;
+
+ let nextDate=c.nextDueDate || "তারিখ পাওয়া যায়নি";
+ let status="পরবর্তী কিস্তি";
+
+ if(c.nextDueDate){
+  let today=new Date();
+  today.setHours(0,0,0,0);
+  let dueDate=new Date(c.nextDueDate+"T00:00:00");
+
+  if(dueDate<today && due(c)>0){
+   status="কিস্তি বকেয়া";
+  }
+ }
  document.getElementById("customerDetails").innerHTML=`
  <div class="item">
  <h3>${safe(c.name)}</h3>
@@ -214,11 +227,13 @@ function viewCustomer(id){
  মাসিক কিস্তি: ${Number(c.monthly??c.installment??0).toFixed(2)} EGP<br>
  মেয়াদ: ${Number(c.months||0)} মাস<br>
  মোট জমা: ${paid(c).toFixed(2)} EGP<br>
- <b>বর্তমান বকেয়া: ${due(c).toFixed(2)} EGP</b>
+ <b>বর্তমান বকেয়া: ${due(c).toFixed(2)} EGP</b><br>
+ <b>${status}: ${nextDate}</b>
  </div>`;
  showSection("details");
 }
 
+}
 function renderPayments(){
  let customers=getCustomers();
  document.getElementById("paymentCustomer").innerHTML=
