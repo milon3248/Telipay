@@ -3,26 +3,34 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TELIPAY</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f4f9;font-family:Arial,sans-serif;color:#17233b}
-header{background:#101d38;color:white;padding:25px 20px;border-radius:0 0 22px 22px}
+header{background:linear-gradient(135deg,#101d38,#244a78);color:white;padding:22px;border-radius:0 0 22px 22px}
 .logo{font-size:30px;font-weight:bold;color:#e8bd58}
 header p{font-size:12px;color:#ccd5e5}
-main{padding:20px}
-.welcome{font-size:21px;font-weight:bold;margin-bottom:18px}
-.balance{background:linear-gradient(135deg,#102344,#244a78);color:white;padding:23px;border-radius:18px;margin-bottom:20px}
-.balance small{color:#d6dfed}
-.balance h1{font-size:30px;margin:12px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.card{background:white;padding:19px 14px;border-radius:15px;box-shadow:0 3px 12px #14213a0d}
-.symbol{font-size:27px}
-.card h3{font-size:14px;margin:12px 0 5px}
-.card p{font-size:12px;color:#8490a5;margin:0}
-.section{font-size:18px;margin:25px 0 13px}
-.activity{background:white;padding:18px;border-radius:14px;color:#8490a5}
+main{padding:16px;max-width:750px;margin:auto}
+.welcome{font-size:20px;font-weight:bold;margin:15px 0}
+.balance{background:linear-gradient(135deg,#102344,#244a78);color:white;padding:22px;border-radius:17px;margin-bottom:18px}
+.balance h1{font-size:28px;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;padding:16px 12px;border-radius:14px;box-shadow:0 3px 12px #14213a0d}
+.card h3{font-size:14px;margin:9px 0}
+.card p{font-size:21px;font-weight:bold;color:#087e70;margin:5px 0}
+.symbol{font-size:25px}
+.section{display:none;background:white;padding:17px;border-radius:15px;margin-top:18px;box-shadow:0 3px 12px #0001}
+.section.active{display:block}
+h2{font-size:19px;color:#12345a}
+input,select{width:100%;padding:13px;margin:6px 0 12px;border:1px solid #d8deea;border-radius:9px;font-size:15px;background:white}
+button{padding:13px;border:0;border-radius:9px;background:#087e70;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+.btn{width:100%;margin:5px 0}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.nav button{font-size:12px;padding:12px 5px;background:#244a78}
+.item{background:#f5f7fb;padding:13px;border-radius:10px;margin:9px 0}
+.item button{margin-top:8px}
+.small{font-size:13px;color:#718096}
 footer{text-align:center;color:#8994a8;font-size:12px;padding:25px}
 </style>
 </head>
@@ -31,103 +39,119 @@ footer{text-align:center;color:#8994a8;font-size:12px;padding:25px}
 <div class="logo">TELIPAY</div>
 <p>SMART INSTALLMENT MANAGEMENT</p>
 </header>
+
 <main>
 <div class="welcome">স্বাগতম, Admin 👋</div>
+
 <div class="balance">
 <small>মোট বিক্রয়</small>
-<h1>EGP 0.00</h1>
+<h1 id="salesTotal">EGP 0.00</h1>
 <small>আপনার ব্যবসার হিসাব এক জায়গায়</small>
 </div>
+
 <div class="grid">
-<div class="card"><div class="symbol">👥</div><h3>গ্রাহক</h3><p>Customer Management</p></div>
-<div class="card"><div class="symbol">📱</div><h3>মোবাইল বিক্রয়</h3><p>Phone Sales</p></div>
-<div class="card"><div class="symbol">💳</div><h3>কিস্তি আদায়</h3><p>Payment Collection</p></div>
-<div class="card"><div class="symbol">⚠️</div><h3>বকেয়া</h3><p>Due Management</p></div>
-<div class="card"><div class="symbol">📍</div><h3>লোকেশন</h3><p>Customer Location</p></div>
-<div class="card"><div class="symbol">📊</div><h3>রিপোর্ট</h3><p>Business Reports</p></div>
+<div class="card"><div class="symbol">👥</div><h3>মোট গ্রাহক</h3><p id="customerTotal">0</p></div>
+<div class="card"><div class="symbol">💰</div><h3>আদায়</h3><p id="paidTotal">0</p></div>
+<div class="card"><div class="symbol">⚠️</div><h3>বকেয়া</h3><p id="dueTotal">0</p></div>
+<div class="card"><div class="symbol">📱</div><h3>মোবাইল বিক্রয়</h3><p id="phoneTotal">0</p></div>
 </div>
-<h3 class="section">সাম্প্রতিক কার্যক্রম</h3>
-<div class="activity">কোনো লেনদেন এখনো নেই।</div>
-</main>
-<footer>TELIPAY © 2026<br>SMART BUSINESS SOLUTION</footer>
-<section id="adminDashboard">
-  <h2> TELIPAY Admin Dashboard</h2>
 
-  <div class="dashboard">
-    <div class="dash-card">
-      <h3>মোট কাস্টমার</h3>
-      <p id="totalCustomers">0</p>
-    </div>
+<div class="nav">
+<button onclick="showSection('home')">🏠 হোম</button>
+<button onclick="showSection('customers')">👥 গ্রাহক</button>
+<button onclick="showSection('payments')">💳 কিস্তি</button>
+<button onclick="showSection('dues')">⚠️ বকেয়া</button>
+<button onclick="showSection('reports')">📊 রিপোর্ট</button>
+<button onclick="showSection('details')">📋 বিস্তারিত</button>
+</div>
 
-    <div class="dash-card">
-      <h3>মোট বিক্রি</h3>
-      <p id="totalSales">0 EGP</p>
-    </div>
-
-    <div class="dash-card">
-      <h3>আদায়কৃত টাকা</h3>
-      <p id="totalPaid">0 EGP</p>
-    </div>
-
-    <div class="dash-card">
-      <h3>বকেয়া টাকা</h3>
-      <p id="totalDue">0 EGP</p>
-    </div>
-  </div>
+<section id="home" class="section active">
+<h2>সাম্প্রতিক কার্যক্রম</h2>
+<div id="recentActivity" class="small">এখনো কোনো পেমেন্ট নেই।</div>
 </section>
 
-<style>
-#adminDashboard {
-  padding:20px;
-  background:#f3f6fb;
-  border-radius:15px;
-}
-#adminDashboard h2 {
-  color:#12345a;
-  text-align:center;
-}
-.dashboard {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.dash-card {
-  background:white;
-  padding:18px;
-  border-radius:12px;
-  text-align:center;
-  box-shadow:0 3px 10px #0001;
-}
-.dash-card h3 {
-  font-size:14px;
-  color:#555;
-}
-.dash-card p {
-  font-size:22px;
-  font-weight:bold;
-  color:#087e70;
-}
-</style>
-<section id="customers" style="padding:20px;background:#f3f6fb;border-radius:15px">
-<h2> TELIPAY Customer Management </h2>
-
-<input id="cname" placeholder="গ্রাহকের নাম" style="width:100%;padding:12px;margin:6px 0">
-<input id="cphone" placeholder="মোবাইল নম্বর" style="width:100%;padding:12px;margin:6px 0">
-<input id="caddress" placeholder="ঠিকানা" style="width:100%;padding:12px;margin:6px 0">
-<input id="cmodel" placeholder="ফোনের মডেল" style="width:100%;padding:12px;margin:6px 0">
-<input id="cprice" type="number" placeholder="ফোনের দাম (EGP)" style="width:100%;padding:12px;margin:6px 0">
-<input id="cdeposit" type="number" placeholder="অগ্রিম টাকা (EGP)" style="width:100%;padding:12px;margin:6px 0">
-<input id="cmonthly" type="number" placeholder="মাসিক কিস্তি (EGP)" style="width:100%;padding:12px;margin:6px 0">
-<input id="cmonths" type="number" placeholder="কিস্তির মেয়াদ (মাস)" style="width:100%;padding:12px;margin:6px 0">
-
-<button onclick="addCustomer()" style="width:100%;padding:14px;background:#087e70;color:white;border:0;border-radius:10px">
-নতুন গ্রাহক সংরক্ষণ
-</button>
-
+<section id="customers" class="section">
+<h2>নতুন গ্রাহক যুক্ত করুন</h2>
+<input id="cname" placeholder="গ্রাহকের নাম">
+<input id="cphone" placeholder="মোবাইল নম্বর">
+<input id="caddress" placeholder="ঠিকানা">
+<input id="cmodel" placeholder="ফোনের মডেল">
+<input id="cprice" type="number" min="1" placeholder="ফোনের মোট দাম (EGP)">
+<input id="cdeposit" type="number" min="0" placeholder="অগ্রিম টাকা (EGP)">
+<input id="cmonthly" type="number" min="1" placeholder="মাসিক কিস্তি (EGP)">
+<input id="cmonths" type="number" min="1" placeholder="কিস্তির মেয়াদ (মাস)">
+<button class="btn" onclick="addCustomer()">গ্রাহক সংরক্ষণ করুন</button>
+<h2>গ্রাহকের তালিকা</h2>
+<input id="customerSearch" placeholder="নাম বা ফোন দিয়ে খুঁজুন" oninput="renderCustomers()">
 <div id="customerList"></div>
 </section>
 
+<section id="payments" class="section">
+<h2>কিস্তি জমা</h2>
+<select id="paymentCustomer">
+<option value="">গ্রাহক নির্বাচন করুন</option>
+</select>
+<input id="paymentAmount" type="number" min="1" placeholder="জমার পরিমাণ (EGP)">
+<input id="paymentDate" type="date">
+<button class="btn" onclick="addPayment()">পেমেন্ট সংরক্ষণ করুন</button>
+<h2>পেমেন্ট হিস্ট্রি</h2>
+<div id="paymentHistory"></div>
+</section>
+
+<section id="dues" class="section">
+<h2>বকেয়া গ্রাহক তালিকা</h2>
+<div id="dueList"></div>
+</section>
+
+<section id="reports" class="section">
+<h2>ব্যবসার রিপোর্ট</h2>
+<div id="reportContent"></div>
+</section>
+
+<section id="details" class="section">
+<h2>গ্রাহকের বিস্তারিত</h2>
+<div id="customerDetails">বিস্তারিত দেখতে গ্রাহক তালিকা থেকে নির্বাচন করুন।</div>
+</section>
+</main>
+<footer>TELIPAY © 2026<br>SMART BUSINESS SOLUTION</footer>
+
 <script>
+const getCustomers=()=>JSON.parse(localStorage.getItem("telipay_customers")||"[]");
+const getPayments=()=>JSON.parse(localStorage.getItem("telipay_payments")||"[]");
+
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]));
+}
+
+function paid(c){
+ return Number(c.deposit??c.advance??0)+
+ getPayments().filter(p=>String(p.customerId)===String(c.id))
+ .reduce((s,p)=>s+Number(p.amount||0),0);
+}
+
+function due(c){
+ return Math.max(0,Number(c.price||0)-paid(c));
+}
+
+function showSection(id){
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(id==="customers")renderCustomers();
+ if(id==="payments")renderPayments();
+ if(id==="dues")renderDues();
+ if(id==="reports")renderReports();
+}
+
+function migrateCustomers(){
+ let customers=getCustomers();
+ let changed=false;
+ customers.forEach(c=>{
+  if(!c.id){c.id=Date.now()+Math.floor(Math.random()*100000);changed=true;}
+  if(c.address===undefined)c.address="";
+ });
+ if(changed)localStorage.setItem("telipay_customers",JSON.stringify(customers));
+}
+
 function addCustomer(){
  let name=document.getElementById("cname").value.trim();
  let phone=document.getElementById("cphone").value.trim();
@@ -138,37 +162,145 @@ function addCustomer(){
  let monthly=Number(document.getElementById("cmonthly").value);
  let months=Number(document.getElementById("cmonths").value);
 
- if(!name||!phone||!model||price<=0||deposit<0||monthly<=0||months<=0||deposit>price){
- alert("সব তথ্য সঠিকভাবে পূরণ করুন");
- return;
+ if(!name||!phone||!model||price<=0||deposit<0||deposit>price||monthly<=0||months<=0){
+  alert("সব তথ্য সঠিকভাবে পূরণ করুন");
+  return;
  }
 
- let customers=JSON.parse(localStorage.getItem("telipay_customers")||"[]");
- customers.push({name,phone,address,model,price,deposit,monthly,months});
+ let customers=getCustomers();
+ customers.push({
+  id:Date.now(),name,phone,address,model,price,
+  deposit,monthly,months,created:new Date().toISOString()
+ });
  localStorage.setItem("telipay_customers",JSON.stringify(customers));
 
- alert("গ্রাহক সংরক্ষণ হয়েছে");
+ ["cname","cphone","caddress","cmodel","cprice","cdeposit","cmonthly","cmonths"]
+ .forEach(id=>document.getElementById(id).value="");
+
+ alert("গ্রাহক সফলভাবে সংরক্ষণ হয়েছে");
+ refreshApp();
  renderCustomers();
 }
 
 function renderCustomers(){
- let customers=JSON.parse(localStorage.getItem("telipay_customers")||"[]");
- document.getElementById("customerList").innerHTML=
- "<h3>গ্রাহকের তালিকা</h3>"+
- customers.map(c=>`<div style="background:white;padding:12px;margin:10px 0;border-radius:10px">
- <b>${c.name.replace(/[&<>"']/g,"")}</b><br>
- ফোন: ${c.phone.replace(/[&<>"']/g,"")}<br>
- মডেল: ${c.model.replace(/[&<>"']/g,"")}<br>
- দাম: ${c.price} EGP<br>
- অগ্রিম: ${c.deposit} EGP<br>
- মাসিক কিস্তি: ${c.monthly} EGP
- </div>`).join("");
+ let customers=getCustomers();
+ let search=document.getElementById("customerSearch").value.toLowerCase();
+ let filtered=customers.filter(c=>
+  String(c.name||"").toLowerCase().includes(search)||
+  String(c.phone||"").toLowerCase().includes(search)
+ );
+ document.getElementById("customerList").innerHTML=filtered.length?
+ filtered.map(c=>`
+ <div class="item">
+ <b>${safe(c.name)}</b><br>
+ <span class="small">${safe(c.phone)}</span><br>
+ মডেল: ${safe(c.model)}<br>
+ বকেয়া: <b>${due(c).toFixed(2)} EGP</b><br>
+ <button onclick="viewCustomer('${c.id}')">বিস্তারিত দেখুন</button>
+ </div>`).join(""):"কোনো গ্রাহক পাওয়া যায়নি।";
 }
-  <div id="customerList" style="padding:15px;">
-  <h3>গ্রাহক ম্যানেজমেন্ট</h3>
-  <p>এখনো কোনো গ্রাহক যোগ করা হয়নি।</p>
-</div>
-renderCustomers();
+
+function viewCustomer(id){
+ let c=getCustomers().find(x=>String(x.id)===String(id));
+ if(!c)return;
+ document.getElementById("customerDetails").innerHTML=`
+ <div class="item">
+ <h3>${safe(c.name)}</h3>
+ মোবাইল: ${safe(c.phone)}<br>
+ ঠিকানা: ${safe(c.address)}<br>
+ ফোন: ${safe(c.model)}<br>
+ মোট দাম: ${Number(c.price).toFixed(2)} EGP<br>
+ অগ্রিম: ${Number(c.deposit??c.advance??0).toFixed(2)} EGP<br>
+ মাসিক কিস্তি: ${Number(c.monthly??c.installment??0).toFixed(2)} EGP<br>
+ মেয়াদ: ${Number(c.months||0)} মাস<br>
+ মোট জমা: ${paid(c).toFixed(2)} EGP<br>
+ <b>বর্তমান বকেয়া: ${due(c).toFixed(2)} EGP</b>
+ </div>`;
+ showSection("details");
+}
+
+function renderPayments(){
+ let customers=getCustomers();
+ document.getElementById("paymentCustomer").innerHTML=
+ '<option value="">গ্রাহক নির্বাচন করুন</option>'+
+ customers.map(c=>`<option value="${safe(c.id)}">${safe(c.name)} - ${safe(c.phone)}</option>`).join("");
+ let payments=getPayments().slice().reverse();
+ document.getElementById("paymentHistory").innerHTML=payments.length?
+ payments.map(p=>{
+ let c=customers.find(x=>String(x.id)===String(p.customerId));
+ return `<div class="item">${safe(c?.name||"অজানা গ্রাহক")}<br>
+ ${Number(p.amount).toFixed(2)} EGP<br>
+ <span class="small">${safe(p.date)}</span></div>`;
+ }).join(""):"এখনো কোনো পেমেন্ট নেই।";
+}
+
+function addPayment(){
+ let id=document.getElementById("paymentCustomer").value;
+ let amount=Number(document.getElementById("paymentAmount").value);
+ let date=document.getElementById("paymentDate").value;
+ let c=getCustomers().find(x=>String(x.id)===String(id));
+
+ if(!c||amount<=0||!date){alert("গ্রাহক, টাকা ও তারিখ নির্বাচন করুন");return;}
+ if(amount>due(c)){alert("জমার পরিমাণ বকেয়ার চেয়ে বেশি হতে পারবে না");return;}
+
+ let payments=getPayments();
+ payments.push({id:Date.now(),customerId:c.id,amount,date});
+ localStorage.setItem("telipay_payments",JSON.stringify(payments));
+
+ document.getElementById("paymentAmount").value="";
+ alert("পেমেন্ট সফলভাবে জমা হয়েছে");
+ refreshApp();
+ renderPayments();
+}
+
+function renderDues(){
+ let customers=getCustomers().filter(c=>due(c)>0);
+ document.getElementById("dueList").innerHTML=customers.length?
+ customers.map(c=>`<div class="item">
+ <b>${safe(c.name)}</b><br>
+ ফোন: ${safe(c.phone)}<br>
+ বকেয়া: <b>${due(c).toFixed(2)} EGP</b>
+ <button onclick="viewCustomer('${c.id}')">বিস্তারিত</button>
+ </div>`).join(""):"কোনো বকেয়া নেই।";
+}
+
+function renderReports(){
+ let customers=getCustomers();
+ let totalSales=customers.reduce((s,c)=>s+Number(c.price||0),0);
+ let totalPaid=customers.reduce((s,c)=>s+paid(c),0);
+ let totalDue=customers.reduce((s,c)=>s+due(c),0);
+ document.getElementById("reportContent").innerHTML=`
+ <div class="item">মোট বিক্রয়: ${totalSales.toFixed(2)} EGP</div>
+ <div class="item">মোট আদায়: ${totalPaid.toFixed(2)} EGP</div>
+ <div class="item">মোট বকেয়া: ${totalDue.toFixed(2)} EGP</div>
+ <div class="item">মোট গ্রাহক: ${customers.length}</div>`;
+}
+
+function refreshApp(){
+ let customers=getCustomers();
+ let sales=customers.reduce((s,c)=>s+Number(c.price||0),0);
+ let totalPaid=customers.reduce((s,c)=>s+paid(c),0);
+ let totalDue=customers.reduce((s,c)=>s+due(c),0);
+
+ document.getElementById("salesTotal").textContent="EGP "+sales.toFixed(2);
+ document.getElementById("customerTotal").textContent=customers.length;
+ document.getElementById("paidTotal").textContent=totalPaid.toFixed(2);
+ document.getElementById("dueTotal").textContent=totalDue.toFixed(2);
+ document.getElementById("phoneTotal").textContent=customers.length;
+
+ let payments=getPayments().slice().reverse().slice(0,5);
+ document.getElementById("recentActivity").innerHTML=payments.length?
+ payments.map(p=>{
+ let c=customers.find(x=>String(x.id)===String(p.customerId));
+ return `<div class="item">${safe(c?.name||"গ্রাহক")} — ${Number(p.amount).toFixed(2)} EGP</div>`;
+ }).join(""):"এখনো কোনো পেমেন্ট নেই।";
+
+ renderCustomers();
+}
+
+migrateCustomers();
+document.getElementById("paymentDate").value=new Date().toISOString().slice(0,10);
+refreshApp();
 </script>
 </body>
 </html>
