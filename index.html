@@ -301,6 +301,50 @@ function refreshApp(){
 migrateCustomers();
 document.getElementById("paymentDate").value=new Date().toISOString().slice(0,10);
 refreshApp();
+
+function addCustomer(){
+ let name=document.getElementById("cname").value.trim();
+ let phone=document.getElementById("cphone").value.trim();
+ let address=document.getElementById("caddress").value.trim();
+ let model=document.getElementById("cmodel").value.trim();
+ let price=Number(document.getElementById("cprice").value);
+ let deposit=Number(document.getElementById("cdeposit").value);
+ let monthly=Number(document.getElementById("cmonthly").value);
+ let months=Number(document.getElementById("cmonths").value);
+
+ if(!name||!phone||!model||price<=0||deposit<0||deposit>price||monthly<=0||months<=0){
+  alert("সব তথ্য সঠিকভাবে পূরণ করুন");
+  return;
+ }
+
+ let today=new Date();
+ let day=today.getDate();
+ let nextMonth=new Date(today.getFullYear(),today.getMonth()+1,1);
+ let lastDay=new Date(nextMonth.getFullYear(),nextMonth.getMonth()+1,0).getDate();
+ let dueDate=new Date(nextMonth.getFullYear(),nextMonth.getMonth(),Math.min(day,lastDay));
+ let dateText=dueDate.getFullYear()+"-"+String(dueDate.getMonth()+1).padStart(2,"0")+"-"+String(dueDate.getDate()).padStart(2,"0");
+
+ let customers=getCustomers();
+
+ customers.push({
+  id:Date.now(),
+  name,phone,address,model,price,
+  deposit,monthly,months,
+  created:today.toISOString(),
+  installmentDay:day,
+  nextDueDate:dateText
+ });
+
+ localStorage.setItem("telipay_customers",JSON.stringify(customers));
+
+ ["cname","cphone","caddress","cmodel","cprice","cdeposit","cmonthly","cmonths"]
+ .forEach(id=>document.getElementById(id).value="");
+
+ alert("গ্রাহক সফলভাবে সংরক্ষণ হয়েছে");
+ refreshApp();
+ renderCustomers();
+}
+
 </script>
 </body>
 </html>
